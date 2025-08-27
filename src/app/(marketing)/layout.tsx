@@ -1,3 +1,6 @@
+import { Navigation } from "@/components/navigation";
+import { Footer } from "@/components/footer";
+
 export default function MarketingLayout({
   children,
 }: {
@@ -5,7 +8,11 @@ export default function MarketingLayout({
 }) {
   return (
     <div className="relative flex min-h-screen flex-col">
-      <div className="flex-1 w-full max-w-7xl mx-auto px-2 lg:px-0">{children}</div>
+      <div className="w-full max-w-5xl mx-auto flex flex-col my-2">
+        <Navigation />
+        <div className="flex-1 px-2 lg:px-0">{children}</div>
+        <Footer />
+      </div>
     </div>
   );
 }

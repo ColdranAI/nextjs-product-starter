@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, JetBrains_Mono, Inter } from "next/font/google";
+import { Manrope, Inter } from "next/font/google";
 import "@/styles/globals.css";
 import { siteConfig } from "@/config/site.config";
 import { cn } from "@/lib/utils";
@@ -7,11 +7,6 @@ import RootProviders from "@/components/providers";
 
 const fontSans = Manrope({
   variable: "--font-sans",
-  subsets: ["latin"],
-});
-
-const fontMono = JetBrains_Mono({
-  variable: "--font-mono",
   subsets: ["latin"],
 });
 
@@ -70,10 +65,9 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased",
+          "min-h-screen bg-[#F7F8F7] font-sans antialiased",
           fontSans.variable,
           fontHeading.variable,
-          fontMono.variable
         )}
       >
         <RootProviders>
