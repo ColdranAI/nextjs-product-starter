@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
-import { Manrope, Inter } from "next/font/google";
+import { Geist } from "next/font/google";
 import "@/styles/globals.css";
 import { siteConfig } from "@/config/site.config";
 import { cn } from "@/lib/utils";
 import RootProviders from "@/components/providers";
 
-const fontSans = Manrope({
+const fontSans = Geist({
   variable: "--font-sans",
-  subsets: ["latin"],
-});
-
-const fontHeading = Inter({
-  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -22,8 +17,8 @@ export const metadata: Metadata = {
   keywords: siteConfig.keywords,
   creator: siteConfig.name,
   icons: {
-    icon: "/goku.svg",
-    shortcut: "/goku.svg",
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
   },
   openGraph: {
     title: siteConfig.title,
@@ -55,7 +50,6 @@ export const metadata: Metadata = {
   },
 };
 
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -65,14 +59,11 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-[#F7F8F7] font-sans antialiased",
+          "min-h-screen bg-white font-sans antialiased",
           fontSans.variable,
-          fontHeading.variable,
         )}
       >
-        <RootProviders>
-          {children}
-        </RootProviders>
+        <RootProviders>{children}</RootProviders>
       </body>
     </html>
   );

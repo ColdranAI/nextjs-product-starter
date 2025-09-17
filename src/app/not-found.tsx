@@ -1,13 +1,18 @@
-import Link from "next/link"
-import { Terminal } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
+import Link from "next/link";
+import { Terminal } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from "@/components/ui/card";
 
 export default function NotFound() {
   return (
     <div className="flex h-screen w-full items-center justify-center bg-background">
-      <Card className="w-full max-w-md border-dashed border-2 rounded-none shadow-none">
-        <CardHeader className="border-b border-dashed pb-4">
+      <Card className="w-full max-w-md border border-2 rounded-none shadow-none">
+        <CardHeader className="border-b border pb-4">
           <div className="flex items-center space-x-2">
             <Terminal className="h-5 w-5" />
             <span className="text-sm font-mono">system_error.sh</span>
@@ -32,12 +37,16 @@ export default function NotFound() {
             </div>
           </div>
         </CardContent>
-        <CardFooter className="pt-6 border-t border-dashed mt-6">
-          <Button variant="outline" className="w-full rounded-none border-dashed" asChild>
+        <CardFooter className="pt-6 border-t border mt-6">
+          <Button
+            variant="outline"
+            className="w-full rounded-none border"
+            asChild
+          >
             <Link href="/">$ cd /home</Link>
           </Button>
         </CardFooter>
       </Card>
     </div>
-  )
+  );
 }

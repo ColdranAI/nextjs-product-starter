@@ -1,7 +1,14 @@
-"use client"
+"use client";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardFooter,
+} from "@/components/ui/card";
 import { useState } from "react";
 import { signIn } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
@@ -23,17 +30,21 @@ export default function AuthCard({
   const [discordLoading, setDiscordLoading] = useState(false);
 
   return (
-    <Card className="max-w-md w-full rounded-none border-dashed">
+    <Card className="max-w-md w-full rounded-none border">
       <CardHeader>
         <CardTitle className="text-lg md:text-xl">{title}</CardTitle>
-        <CardDescription className="text-xs md:text-sm">{description}</CardDescription>
+        <CardDescription className="text-xs md:text-sm">
+          {description}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <div className="grid gap-4">
-          <div className={cn(
-            "w-full gap-2 flex items-center",
-            "justify-between flex-col"
-          )}>
+          <div
+            className={cn(
+              "w-full gap-2 flex items-center",
+              "justify-between flex-col",
+            )}
+          >
             <SignInButton
               title="Sign in with Github"
               provider="github"
@@ -61,19 +72,25 @@ export default function AuthCard({
           </div>
         </div>
       </CardContent>
-      <CardFooter className="flex justify-center border-t border-dashed pt-4">
+      <CardFooter className="flex justify-center border-t border pt-4">
         <p className="text-sm text-muted-foreground">
           {mode === "sign-in" ? (
             <>
               Don't have an account?{" "}
-              <Link href="/sign-up" className="text-primary font-medium hover:underline">
+              <Link
+                href="/sign-up"
+                className="text-primary font-medium hover:underline"
+              >
                 Sign up
               </Link>
             </>
           ) : (
             <>
               Already have an account?{" "}
-              <Link href="/sign-in" className="text-primary font-medium hover:underline">
+              <Link
+                href="/sign-in"
+                className="text-primary font-medium hover:underline"
+              >
                 Sign in
               </Link>
             </>
@@ -103,13 +120,13 @@ const SignInButton = ({
     <Button
       variant="outline"
       size="lg"
-      className={cn("w-full gap-2 border-dashed")}
+      className={cn("w-full gap-2 border")}
       disabled={loading}
       onClick={async () => {
         await signIn.social(
           {
             provider: provider,
-            callbackURL: callbackURL
+            callbackURL: callbackURL,
           },
           {
             onRequest: (ctx) => {
@@ -122,5 +139,5 @@ const SignInButton = ({
       {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : icon}
       {title}
     </Button>
-  )
-}
+  );
+};
